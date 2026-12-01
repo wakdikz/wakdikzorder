@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152e">
+<title>DIKZ • Fish It Market</title>
+<style>
+:root{--bg:#090d1b;--panel:#121a33;--panel2:#182343;--line:rgba(170,190,255,.15);--text:#f4f6ff;--muted:#a8b4d8;--a:#8b5cf6;--b:#38bdf8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 0%,#27205a 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#103b60 0,transparent 35%),var(--bg);min-height:100vh}
+.wrap{width:min(100% - 28px,980px);margin:auto;padding:28px 0 50px}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}.brand{font-weight:900;letter-spacing:.12em;font-size:18px}.brand span{color:#8ddcff}.tag{font-size:12px;color:#c7d2fe;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#ffffff08}
+.hero{text-align:center;margin:0 auto 30px;max-width:700px}.eyebrow{color:#8ddcff;text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:12px 0;background:linear-gradient(110deg,#fff,#c4b5fd 45%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:14px auto 0;max-width:620px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0b,#ffffff04);backdrop-filter:blur(14px);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0002}.card h2{font-size:18px;margin:0 0 15px}.field{margin:13px 0}.field label{display:block;font-size:13px;color:#c4cde9;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #ffffff20;background:#080d1d;color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf625}.field textarea{min-height:90px;resize:vertical}.amount{position:relative}.amount small{position:absolute;left:14px;top:13px;color:#a8b4d8}.amount input{padding-left:53px}.qrbox{display:grid;place-items:center;background:#fff;border-radius:16px;padding:12px;margin:14px auto;max-width:310px}.qrbox img{width:100%;height:auto;display:block}.qrnote{text-align:center;color:var(--muted);font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;color:white;background:linear-gradient(100deg,var(--a),#4f8cff 55%,var(--b));box-shadow:0 8px 24px #4f46e533}.btn.full{width:100%;margin-top:12px}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none;color:#dbeafe}.notice{font-size:12px;color:var(--muted);margin-top:13px}.status{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#0c1730;border:1px solid var(--line);font-size:13px}.status.show{display:block}.safe{margin-top:20px;color:#b9c5e5;font-size:13px;text-align:center}.safe strong{color:#dbeafe}footer{text-align:center;color:#7180a8;font-size:12px;margin-top:28px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.nav{margin-bottom:30px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="brand">DIKZ<span>MARKET</span></div><div class="tag">FISH IT • VERIFIED ORDER</div></header>
+<section class="hero"><div class="eyebrow">Simple • Clear • Buyer support</div><h1>Selamat datang<br>di Fish It Market.</h1><p>Lapak transaksi item Fish It dengan alur pesanan yang simpel. Isi detail pesanan, scan QRIS, lalu kirim bukti pembayaran untuk verifikasi admin.</p></section>
+<main class="grid">
+<section class="card">
+<h2>01 / Detail pesanan</h2>
+<form id="orderForm">
+<div class="field"><label for="buyer">Nama / username pembeli</label><input id="buyer" name="buyer" maxlength="80" required placeholder="Username kamu"></div>
+<div class="field"><label for="item">Item yang dibeli</label><input id="item" name="item" maxlength="120" required placeholder="Nama item Fish It"></div>
+<div class="field"><label for="quantity">Jumlah item</label><input id="quantity" name="quantity" type="number" min="1" max="999" value="1" required></div>
+<div class="field"><label for="amount">Jumlah transaksi (Rp)</label><div class="amount"><small>Rp</small><input id="amount" name="amount" type="number" min="1000" step="1000" required placeholder="Contoh: 25000"></div></div>
+<div class="field"><label for="notes">Catatan pesanan (opsional)</label><textarea id="notes" name="notes" maxlength="500" placeholder="Detail tambahan / username Roblox penerima"></textarea></div>
+<button class="btn full" type="submit">Kirim detail pesanan ke admin ↗</button>
+<div id="status" class="status" role="status"></div>
+</form>
+<p class="notice">Jangan masukkan password atau kode OTP Roblox. Admin tidak memerlukannya.</p>
+</section>
+<section class="card">
+<h2>02 / Pembayaran QRIS</h2>
+<div class="qrbox"><img src="qris.jpg" alt="QRIS DIKZ4YOU Petshop"></div>
+<p class="qrnote">Scan QRIS menggunakan aplikasi pembayaran yang mendukung QRIS. Periksa nama merchant dan nominal sebelum membayar.</p>
+<a class="btn secondary full" href="qris.jpg" target="_blank" rel="noopener">Buka QRIS ukuran penuh</a>
+<div class="safe"><strong>Buyer support:</strong> jika item tidak sesuai deskripsi atau belum diberikan, pembeli dapat menghubungi admin dengan detail pesanan dan bukti transaksi. Proses komplain mengikuti pemeriksaan admin.</div>
+</section>
+</main>
+<footer>© DIKZ MARKET • Fish It • Transaksi dengan detail yang jelas</footer>
+</div>
+<script>
+const form=document.getElementById('orderForm'),statusBox=document.getElementById('status');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(form).entries());
+ data.quantity=Number(data.quantity);data.amount=Number(data.amount);
+ if(!Number.isFinite(data.amount)||data.amount<1000){show('Nominal transaksi minimal Rp1.000.');return;}
+ const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Mengirim detail…';
+ try{
+  const res=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const result=await res.json();
+  if(!res.ok)throw new Error(result.error||'Gagal mengirim pesanan.');
+  show('Detail pesanan terkirim ke admin. Silakan lanjutkan pembayaran dan simpan bukti transaksi.');
+  form.reset();document.getElementById('quantity').value=1;
+ }catch(err){show('Pesanan belum terkirim. Pastikan server aktif, lalu coba lagi atau hubungi admin.');}
+ finally{btn.disabled=false;btn.textContent='Kirim detail pesanan ke admin ↗';}
+});
+function show(msg){statusBox.textContent=msg;statusBox.classList.add('show');}
+</script>
+</body>
+</html>
