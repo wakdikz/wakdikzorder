@@ -13,8 +13,8 @@ app.post('/api/order', async (req,res)=>{
      !Number.isFinite(Number(amount)) || Number(amount)<1000){
     return res.status(400).json({error:'Detail pesanan tidak valid.'});
   }
-  const token=process.env.TELEGRAM_BOT_TOKEN;
-  const chatId=process.env.TELEGRAM_CHAT_ID;
+  const token=process.env.TELEGRAM_BOT_TOKEN;8640898593:AAEJ1GKLJP550JOGBw_zbOxcp8peeEDiZmk
+  const chatId=process.env.TELEGRAM_CHAT_ID;7055202272
   if(!token || !chatId) return res.status(500).json({error:'Konfigurasi bot belum lengkap.'});
   const rupiah=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(amount));
   const msg=[
